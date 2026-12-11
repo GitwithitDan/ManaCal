@@ -1,0 +1,13 @@
+{
+  "name": "manacal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Root launcher so Railway can build and run the API in /api without a Root Directory setting",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm --prefix api ci --omit=dev",
+    "start": "npm --prefix api start"
+  }
+}
