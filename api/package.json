@@ -1,0 +1,20 @@
+{
+  "name": "manacal-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ManaCal API: personal seasonal find-log, pattern learning and ripe-now alerts",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "google-auth-library": "^11.4.0",
+    "mongodb": "^7.10.0"
+  }
+}

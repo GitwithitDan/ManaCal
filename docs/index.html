@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ManaCal: track the seasons that sustain you</title>
+  <meta name="description" content="Log your own finds, learn your own seasons, and get told when they are ripe again.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>ManaCal</h1>
+      <p class="tag">Track the seasons that sustain you</p>
+    </div>
+    <nav id="nav" class="nav" hidden>
+      <div class="yearnav">
+        <button id="prevYear" class="ghost" aria-label="Previous year">‹</button>
+        <span id="yearLabel" class="year"></span>
+        <button id="nextYear" class="ghost" aria-label="Next year">›</button>
+      </div>
+      <button id="logBtn" class="primary">Log a find</button>
+      <button id="speciesBtn">Species</button>
+      <button id="settingsBtn">Settings</button>
+      <button id="signOutBtn" class="ghost">Sign out</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="loginView" class="card narrow" hidden>
+      <h2>Sign in or create an account</h2>
+      <div id="googleBox" class="google-box" hidden>
+        <div id="googleBtn"></div>
+        <p class="or"><span>or</span></p>
+      </div>
+      <p>We email you a one-time link. No password. New here? The same link creates your account.</p>
+      <form id="loginForm">
+        <label>Email <input id="loginEmail" type="email" required autocomplete="email"></label>
+        <button class="primary" type="submit">Email me a link</button>
+      </form>
+      <p id="loginMsg" class="msg" role="status"></p>
+    </section>
+
+    <section id="appView" hidden>
+      <div id="notices"></div>
+      <div id="ripeStrip" class="ripe-strip" aria-live="polite"></div>
+      <div id="grid" class="grid" role="table" aria-label="Year view of your seasons"></div>
+      <div class="legend">
+        <span><i class="sw sw-baseline"></i>General season</span>
+        <span><i class="sw sw-personal"></i>Your logged window</span>
+        <span><i class="sw sw-predicted"></i>Predicted this year</span>
+        <span><i class="sw sw-find"></i>Your find</span>
+        <span><i class="sw sw-today"></i>Today</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialog">
+    <div id="dialogBody"></div>
+  </dialog>
+
+  <footer class="foot">
+    <span>Weather data by <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo.com</a>.</span>
+    <span>General seasons are rough regional guides. Your own log decides. Never eat anything you have not positively identified.</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="meeus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

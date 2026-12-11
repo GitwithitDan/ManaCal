@@ -1,0 +1,347 @@
+[
+  {
+    "id": "morel",
+    "name": "Morel",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "chanterelle",
+    "name": "Chanterelle",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "sep"
+      }
+    ]
+  },
+  {
+    "id": "black-trumpet",
+    "name": "Black Trumpet",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "sep"
+      }
+    ]
+  },
+  {
+    "id": "chicken-of-the-woods",
+    "name": "Chicken of the Woods",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "oct"
+      }
+    ]
+  },
+  {
+    "id": "hen-of-the-woods",
+    "name": "Hen of the Woods (Maitake)",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "oct"
+      }
+    ]
+  },
+  {
+    "id": "oyster-mushroom",
+    "name": "Oyster Mushroom",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "dec"
+      }
+    ]
+  },
+  {
+    "id": "lions-mane",
+    "name": "Lion's Mane",
+    "category": "fungi",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "nov"
+      }
+    ]
+  },
+  {
+    "id": "ramps",
+    "name": "Ramps (Wild Leek)",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "fiddleheads",
+    "name": "Fiddleheads (Ostrich Fern)",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "stinging-nettle",
+    "name": "Stinging Nettle",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "mar",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "garlic-mustard",
+    "name": "Garlic Mustard",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "mar",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "wineberry",
+    "name": "Wineberry",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "jul"
+      }
+    ]
+  },
+  {
+    "id": "blackberry",
+    "name": "Blackberry",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "aug"
+      }
+    ]
+  },
+  {
+    "id": "wild-blueberry",
+    "name": "Wild Blueberry",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "aug"
+      }
+    ]
+  },
+  {
+    "id": "mulberry",
+    "name": "Mulberry",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jul"
+      }
+    ]
+  },
+  {
+    "id": "elderberry",
+    "name": "Elderberry",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "sep"
+      }
+    ]
+  },
+  {
+    "id": "pawpaw",
+    "name": "Pawpaw",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "sep"
+      }
+    ]
+  },
+  {
+    "id": "persimmon",
+    "name": "American Persimmon",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov"
+      }
+    ]
+  },
+  {
+    "id": "black-walnut",
+    "name": "Black Walnut",
+    "category": "nuts",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "oct"
+      }
+    ]
+  },
+  {
+    "id": "shad",
+    "name": "American Shad (spring run)",
+    "category": "fish",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may"
+      }
+    ]
+  },
+  {
+    "id": "striped-bass",
+    "name": "Striped Bass (spring run)",
+    "category": "fish",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun"
+      }
+    ]
+  },
+  {
+    "id": "summer-flounder",
+    "name": "Summer Flounder (Fluke)",
+    "category": "fish",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "sep"
+      }
+    ]
+  },
+  {
+    "id": "bluefish",
+    "name": "Bluefish",
+    "category": "fish",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "unverified general approximation, northeastern US; your own finds override it",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct"
+      }
+    ]
+  }
+]
