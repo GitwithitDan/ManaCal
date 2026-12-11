@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>ManaCal: an almanac for every season</title>
   <meta name="description" content="Every season you care about on one year: sports, harvests, migrations and more. Get told when each one is coming back.">
-  <link rel="stylesheet" href="styles.css?v=202612111200">
+  <link rel="stylesheet" href="styles.css?v=202612111300">
 </head>
 <body>
   <header class="top">
@@ -35,20 +35,29 @@
         <h2 class="headline">Every season you care about, <br class="wide-br">on <em>one</em> year.</h2>
         <p class="lede">Football and hockey, March Madness, strawberry picking, morel weekends, the Perseids. ManaCal shows them as windows, not dates, so you can see what&rsquo;s on now, what&rsquo;s coming, and what overlaps. Follow the ones you love and get a heads-up before each one comes back around.</p>
 
-        <figure class="ribbon" id="heroRibbon" aria-label="Example seasonal windows across one year">
-          <div class="rb-months" aria-hidden="true"><span class="rb-name"></span><span class="rb-mgrid"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></span></div>
-          <ul class="rb-rows">
-          <li><span class="rb-name">NFL</span><span class="rb-track"><i class="rb-band sports" style="--s:8.27;--e:12"></i><i class="rb-band sports" style="--s:0;--e:1.45"></i></span></li>
-          <li><span class="rb-name">March Madness</span><span class="rb-track"><i class="rb-band sports" style="--s:2.45;--e:3.15"></i></span></li>
-          <li><span class="rb-name">MLB</span><span class="rb-track"><i class="rb-band sports" style="--s:2.8;--e:10"></i></span></li>
-          <li><span class="rb-name">College football</span><span class="rb-track"><i class="rb-band sports" style="--s:7.9;--e:12"></i><i class="rb-band sports" style="--s:0;--e:0.8"></i></span></li>
-          <li><span class="rb-name">Morels</span><span class="rb-track"><i class="rb-band fungi" style="--s:3.4;--e:4.9"></i></span></li>
-          <li><span class="rb-name">Strawberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:5.2;--e:6.1"></i></span></li>
-          <li><span class="rb-name">Perseid meteors</span><span class="rb-track"><i class="rb-band sky" style="--s:6.55;--e:7.8"></i></span></li>
-          <li><span class="rb-name">Fall foliage</span><span class="rb-track"><i class="rb-band plants" style="--s:8.8;--e:10.3"></i></span></li>
-          </ul>
-          <div class="rb-today" id="heroToday" aria-hidden="true"><b>Today</b></div>
-          <figcaption>Example windows. Sports follow the league calendars; nature seasons adjust to your own records and this year&rsquo;s weather.</figcaption>
+        <figure class="ribbon" id="heroRibbon" aria-roledescription="carousel" aria-label="Example seasons across a year">
+          <div class="rb-head">
+            <p class="rb-title" id="rbTitle" aria-live="polite"></p>
+            <div class="rb-nav">
+              <button type="button" class="rb-arrow" id="rbPrev" aria-label="Previous example">&#8249;</button>
+              <span class="rb-dots" id="rbDots"></span>
+              <button type="button" class="rb-arrow" id="rbNext" aria-label="Next example">&#8250;</button>
+            </div>
+          </div>
+          <div class="rb-body">
+            <ul class="rb-names" id="rbNames" aria-hidden="true"></ul>
+            <div class="rb-view" id="rbView" tabindex="0" role="group" aria-label="Year view. Drag, or use the left and right arrow keys, to move through the months.">
+              <div class="rb-months" id="rbMonths" aria-hidden="true"></div>
+              <ul class="rb-lanes" id="rbLanes" aria-hidden="true"></ul>
+              <div class="rb-today" id="rbToday" aria-hidden="true">
+                <span class="rb-drag" title="Drag to move through the year"><i>&#8249;</i>Today<i>&#8250;</i></span>
+              </div>
+            </div>
+          </div>
+          <div class="rb-foot">
+            <figcaption id="rbCaption"></figcaption>
+            <button type="button" class="rb-reset" id="rbReset" hidden>Back to today</button>
+          </div>
         </figure>
 
         <ol class="steps">
@@ -97,8 +106,9 @@
     <span>Sports dates follow published league calendars and shift each year. Nature seasons are rough regional guides; your own log decides. Never eat anything you have not positively identified.</span>
   </footer>
 
-  <script src="config.js?v=202612111200"></script>
-  <script src="meeus.js?v=202612111200"></script>
-  <script src="app.js?v=202612111200"></script>
+  <script src="config.js?v=202612111300"></script>
+  <script src="meeus.js?v=202612111300"></script>
+  <script src="app.js?v=202612111300"></script>
+  <script src="hero.js?v=202612111300"></script>
 </body>
 </html>
