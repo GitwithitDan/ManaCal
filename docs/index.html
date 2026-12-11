@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; connect-src 'self' https: https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ManaCal: track the seasons that sustain you</title>
   <meta name="description" content="Log your own finds, learn your own seasons, and get told when they are ripe again.">
@@ -29,18 +29,49 @@
   </header>
 
   <main id="main">
-    <section id="loginView" class="card narrow" hidden>
-      <h2>Sign in or create an account</h2>
-      <div id="googleBox" class="google-box" hidden>
-        <div id="googleBtn"></div>
-        <p class="or"><span>or</span></p>
+    <section id="loginView" class="landing" hidden>
+      <div class="hero">
+        <p class="eyebrow">A field almanac for foragers, anglers &amp; gardeners</p>
+        <h2 class="headline">Know when the woods<br>are <em>ready</em>.</h2>
+        <p class="lede">ManaCal keeps your seasons as windows, not dates. Log what you find and where. It learns your own timing, adjusts for this year&rsquo;s warmth, and tells you when a season is coming back around.</p>
+
+        <figure class="ribbon" id="heroRibbon" aria-label="Example seasonal windows across one year">
+          <div class="rb-months" aria-hidden="true"><span class="rb-name"></span><span class="rb-mgrid"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></span></div>
+          <ul class="rb-rows">
+          <li><span class="rb-name">Ramps</span><span class="rb-track"><i class="rb-band plants" style="--s:3.0;--e:4.5"></i></span></li>
+          <li><span class="rb-name">Morels</span><span class="rb-track"><i class="rb-band fungi" style="--s:3.4;--e:4.9"></i></span></li>
+          <li><span class="rb-name">Strawberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:5.2;--e:6.1"></i></span></li>
+          <li><span class="rb-name">Black raspberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:5.8;--e:6.8"></i></span></li>
+          <li><span class="rb-name">Chanterelles</span><span class="rb-track"><i class="rb-band fungi" style="--s:6.3;--e:8.8"></i></span></li>
+          <li><span class="rb-name">Blackberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:7.0;--e:8.4"></i></span></li>
+          <li><span class="rb-name">Hen of the woods</span><span class="rb-track"><i class="rb-band fungi" style="--s:8.4;--e:10.2"></i></span></li>
+          <li><span class="rb-name">Persimmons</span><span class="rb-track"><i class="rb-band fruit" style="--s:9.3;--e:10.9"></i></span></li>
+          </ul>
+          <div class="rb-today" id="heroToday" aria-hidden="true"><b>Today</b></div>
+          <figcaption>Example windows for the Northeast. Your finds redraw them for your own ground.</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li><b>Log a find</b><span>Species, date and a rough spot. Ten seconds in the field.</span></li>
+          <li><b>See your seasons</b><span>A year at a glance, drawn from your own records.</span></li>
+          <li><b>Get the nudge</b><span>An email when a window is about to open again.</span></li>
+        </ol>
       </div>
-      <p>We email you a one-time link. No password. New here? The same link creates your account.</p>
-      <form id="loginForm">
-        <label>Email <input id="loginEmail" type="email" required autocomplete="email"></label>
-        <button class="primary" type="submit">Email me a link</button>
-      </form>
-      <p id="loginMsg" class="msg" role="status"></p>
+
+      <div class="signin card">
+        <p class="signin-kicker">Free · No password</p>
+        <h2>Sign in or create an account</h2>
+        <div id="googleBox" class="google-box" hidden>
+          <div id="googleBtn"></div>
+          <p class="or"><span>or use email</span></p>
+        </div>
+        <form id="loginForm">
+          <label>Email <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <button class="primary wide" type="submit">Email me a sign-in link</button>
+        </form>
+        <p id="loginMsg" class="msg" role="status"></p>
+        <p class="fine">We email a one-time link that expires in 15 minutes. New here? The same link creates your account.</p>
+      </div>
     </section>
 
     <section id="appView" hidden>

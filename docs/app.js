@@ -96,7 +96,19 @@
     showLogin();
   }
 
+  function placeHeroToday() {
+    var m = $('heroToday');
+    if (!m) return;
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 1);
+    var end = new Date(now.getFullYear() + 1, 0, 1);
+    var t = (now - start) / (end - start);
+    m.parentNode.style.setProperty('--t', t.toFixed(4));
+    m.classList.toggle('flip', t > 0.88);
+    m.classList.add('on');
+  }
   function showLogin() {
+    placeHeroToday();
     $('nav').hidden = true;
     $('appView').hidden = true;
     $('loginView').hidden = false;
@@ -168,7 +180,7 @@
           text: 'continue_with',
           shape: 'pill',
           logo_alignment: 'left',
-          width: Math.min(320, Math.max(220, box.clientWidth || 300))
+          width: Math.min(340, Math.max(220, box.clientWidth || 300))
         });
         $('googleBox').hidden = false;
         googleReady = true;
