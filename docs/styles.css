@@ -16,6 +16,10 @@
   --fish: #2f5f7a;
   --wildlife: #5b4a7a;
   --other: #6b6b6b;
+  --sports: #2d4b73;
+  --culture: #a0522d;
+  --weather: #4f7584;
+  --sky: #4a3f7a;
   --label-w: 210px;
   --row-h: 44px;
   font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
@@ -162,7 +166,7 @@ body { background:
 .rb-rows li:nth-child(4) .rb-band { animation-delay: 180ms; } .rb-rows li:nth-child(5) .rb-band { animation-delay: 240ms; }
 .rb-rows li:nth-child(6) .rb-band { animation-delay: 300ms; } .rb-rows li:nth-child(7) .rb-band { animation-delay: 360ms; }
 .rb-rows li:nth-child(8) .rb-band { animation-delay: 420ms; }
-.rb-band.fungi { background: var(--fungi); } .rb-band.plants { background: var(--plants); } .rb-band.fruit { background: var(--fruit); }
+.rb-band.sports { background: var(--sports); } .rb-band.sky { background: var(--sky); } .rb-band.weather { background: var(--weather); } .rb-band.culture { background: var(--culture); } .rb-band.fungi { background: var(--fungi); } .rb-band.plants { background: var(--plants); } .rb-band.fruit { background: var(--fruit); }
 @keyframes grow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 .rb-today { position: absolute; top: 40px; bottom: 34px; width: 2px; background: var(--today); left: calc(18px + var(--nw) + (100% - 36px - var(--nw)) * var(--t, 0)); display: none; }
 .rb-today.on { display: block; }
@@ -203,3 +207,5 @@ button.wide { width: 100%; padding: 11px 14px; font-size: 1rem; }
 
 /* The hidden attribute always wins over display rules. */
 [hidden] { display: none !important; }
+
+@media (max-width:900px) { .wide-br { display: none; } }

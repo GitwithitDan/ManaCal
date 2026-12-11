@@ -144,3 +144,13 @@ test('seed library parses for every entry', () => {
     assert.ok(!('days' in b.recurrence[0]) && !('time_start' in b.recurrence[0]), b.id);
   }
 });
+
+test('fixed (scheduled) seasons ignore weather shift and personal logs', () => {
+  const seed = require('../data/seed-species.rcal.json');
+  const nfl = seed.find((b) => b.id === 'nfl');
+  const base = e.rcalToWindow(nfl, 2026);
+  assert.ok(base.end < base.start, 'NFL wraps past Dec 31');
+  const p = e.predictWindow([{ doy: 100, year: 2025, habitat: [] }], base, { year: 2026, n: 365, isCurrentYear: true, shift: 20, fixed: true });
+  assert.deepEqual(p.window, base);
+  assert.equal(p.basis, 'fixed');
+});

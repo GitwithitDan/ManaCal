@@ -213,6 +213,8 @@ function statusFor(w, doy, n, leadDays) {
 // finds: [{ doy, gdd }]. ctx: { year, n, isCurrentYear, currentCum, refCums, shift }.
 function predictWindow(finds, baseline, ctx) {
   const n = ctx.n;
+  // Scheduled seasons (sports, events) follow the calendar, not the weather or your logs.
+  if (ctx.fixed && baseline) return { window: baseline, personal: null, basis: 'fixed' };
   const personal = personalWindow(finds.map((f) => f.doy), n);
   const withGdd = finds.filter((f) => Number.isFinite(f.gdd) && f.gdd > 0);
   if (ctx.isCurrentYear && personal && !wraps(personal) && withGdd.length >= 3 && ctx.currentCum && ctx.refCums && ctx.refCums.length) {

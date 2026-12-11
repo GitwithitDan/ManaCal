@@ -5,13 +5,16 @@
   var SESSION_KEY = 'manacal.session';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  var CATEGORIES = ['fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
+  var CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
+  var CAT_LABELS = { sports: 'Sports', culture: 'Culture & events', weather: 'Weather', sky: 'Sky', fungi: 'Mushrooms & fungi', plants: 'Plants & greens', fruit: 'Fruit & berries', nuts: 'Nuts', fish: 'Fish', wildlife: 'Wildlife', other: 'Other' };
+  function catLabel(c) { return CAT_LABELS[c] || c; }
   var BASIS_TEXT = {
     gdd: 'Predicted from your finds and this year’s warmth',
     'personal+shift': 'Your window, shifted for this year',
     personal: 'Your logged window',
     'baseline+shift': 'General season, shifted for this year',
-    baseline: 'General season (log a find to personalize)',
+    baseline: 'General season (log entries to personalize)',
+    fixed: 'Scheduled season dates',
     none: 'No season set'
   };
 
@@ -289,8 +292,8 @@
     if (!d.rows.length) {
       inner.appendChild(el('div', { class: 'empty' },
         el('p', { text: 'Nothing tracked yet.' }),
-        el('p', {}, el('button', { class: 'primary', type: 'button', onclick: openSpecies, text: 'Pick species to watch' }), ' or ',
-          el('button', { type: 'button', onclick: function () { openLog(); }, text: 'Log a find' }))));
+        el('p', {}, el('button', { class: 'primary', type: 'button', onclick: openSpecies, text: 'Pick seasons to follow' }), ' or ',
+          el('button', { type: 'button', onclick: function () { openLog(); }, text: 'Log an entry' }))));
       grid.appendChild(inner);
       return;
     }
@@ -314,7 +317,7 @@
         el('div', { class: 'nm' }, (function () { var dot = el('span', { class: 'dot' }); dot.style.background = color; return dot; })(),
           el('span', { text: r.species.name }),
           r.status === 'ripe' || r.status === 'soon' ? el('span', { class: 'status ' + r.status, text: r.status === 'ripe' ? 'now' : 'soon' }) : null),
-        el('div', { class: 'meta', text: r.finds.length ? r.finds.length + ' find' + (r.finds.length === 1 ? '' : 's') + (r.watched ? ' · watching' : '') : (r.watched ? 'watching' : '') }));
+        el('div', { class: 'meta', text: r.finds.length ? r.finds.length + (r.finds.length === 1 ? ' entry' : ' entries') + (r.watched ? ' · watching' : '') : (r.watched ? 'watching' : '') }));
       inner.appendChild(el('div', { class: 'grow', role: 'row', tabindex: '0',
         onclick: function () { openDetail(r); },
         onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(r); } } }, label, track));
@@ -373,8 +376,8 @@
         wx && wx.tmean != null ? wx.tmean + ' °C' : null].filter(Boolean).join(' · ');
       return el('li', {},
         el('div', {}, el('div', { text: f.date }), sub ? el('div', { class: 'sub', text: sub }) : null, f.notes ? el('div', { class: 'sub', text: f.notes }) : null),
-        el('button', { class: 'ghost', type: 'button', 'aria-label': 'Delete find from ' + f.date, text: 'Delete', onclick: function () {
-          if (!window.confirm('Delete the find from ' + f.date + '? This cannot be undone.')) return;
+        el('button', { class: 'ghost', type: 'button', 'aria-label': 'Delete entry from ' + f.date, text: 'Delete', onclick: function () {
+          if (!window.confirm('Delete the entry from ' + f.date + '? This cannot be undone.')) return;
           api('/finds/' + f.id, { method: 'DELETE' }).then(function () { closeDialog(); loadDashboard(); }).catch(function (e) { notice(e.message); });
         } }));
     }));
@@ -387,8 +390,8 @@
         el('label', { class: 'check' }, watch, 'Watch and alert me'),
         el('label', {}, 'Alert this many days ahead', lead)),
       el('div', { class: 'actions' },
-        el('button', { class: 'primary', type: 'button', text: 'Log a find', onclick: function () { openLog(r.species.id); } }), saveWatch),
-      r.finds.length ? el('h3', { text: 'Finds' }) : null,
+        el('button', { class: 'primary', type: 'button', text: 'Log an entry', onclick: function () { openLog(r.species.id); } }), saveWatch),
+      r.finds.length ? el('h3', { text: 'Your log' }) : null,
       r.finds.length ? finds : null));
   }
 
@@ -421,11 +424,11 @@
         var body = { speciesId: sel.value, date: date.value, placeLabel: place.value, habitat: habitat.value, quantity: qty.value, notes: notes.value };
         if (lat.value !== '' && lng.value !== '') { body.lat = Number(lat.value); body.lng = Number(lng.value); }
         api('/finds', { method: 'POST', body: body }).then(function () {
-          closeDialog(); notice('Find logged.', 'info'); state.species = null; loadDashboard();
+          closeDialog(); notice('Logged.', 'info'); state.species = null; loadDashboard();
         }).catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; });
       } },
-        el('label', {}, 'Species', sel),
-        el('label', {}, 'Date found', date),
+        el('label', {}, 'Season', sel),
+        el('label', {}, 'Date', date),
         el('div', { class: 'row2' }, el('label', {}, 'Latitude', lat), el('label', {}, 'Longitude', lng)),
         geo,
         el('p', { class: 'hint', text: 'Exact spots stay in your account only. Weather is looked up for a ~10 km area around the point.' }),
@@ -434,8 +437,8 @@
         el('label', {}, 'Quantity (optional)', qty),
         el('label', {}, 'Notes (optional)', notes),
         msg,
-        el('div', { class: 'actions' }, el('button', { type: 'button', text: 'Cancel', onclick: closeDialog }), el('button', { class: 'primary', type: 'submit', text: 'Save find' })));
-      openDialog(el('div', { class: 'dlg' }, dlgHeader('Log a find'), form));
+        el('div', { class: 'actions' }, el('button', { type: 'button', text: 'Cancel', onclick: closeDialog }), el('button', { class: 'primary', type: 'submit', text: 'Save entry' })));
+      openDialog(el('div', { class: 'dlg' }, dlgHeader('Log an entry'), form));
     }).catch(function (e) { notice(e.message); });
   }
 
@@ -445,7 +448,7 @@
       CATEGORIES.forEach(function (cat) {
         var items = list.filter(function (s) { return s.category === cat; });
         if (!items.length) return;
-        ul.appendChild(el('li', { class: 'cat-head', text: cat }));
+        ul.appendChild(el('li', { class: 'cat-head', text: catLabel(cat) }));
         items.forEach(function (s) {
           var cb = el('input', { type: 'checkbox', checked: s.watched, onchange: function () {
             api('/watchlist/' + encodeURIComponent(s.id), { method: 'PUT', body: { active: cb.checked } })
@@ -456,7 +459,7 @@
       });
 
       var name = el('input', { type: 'text', maxlength: '80', required: true });
-      var cat = el('select', {}, CATEGORIES.map(function (c) { return el('option', { value: c, text: c }); }));
+      var cat = el('select', {}, CATEGORIES.map(function (c) { return el('option', { value: c, text: catLabel(c) }); }));
       var sm = el('select', {}, el('option', { value: '', text: '—' }), MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); }));
       var em = el('select', {}, el('option', { value: '', text: '—' }), MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); }));
       var msg = el('p', { class: 'msg', role: 'status' });
@@ -469,11 +472,11 @@
         el('div', { class: 'row2' }, el('label', {}, 'Name', name), el('label', {}, 'Category', cat)),
         el('div', { class: 'row2' }, el('label', {}, 'Rough start month (optional)', sm), el('label', {}, 'Rough end month (optional)', em)),
         msg,
-        el('div', { class: 'actions' }, el('button', { class: 'primary', type: 'submit', text: 'Add species' })));
+        el('div', { class: 'actions' }, el('button', { class: 'primary', type: 'submit', text: 'Add season' })));
 
       openDialog(el('div', { class: 'dlg' },
-        dlgHeader('Species'),
-        el('p', { class: 'hint', text: 'Check everything you want to track this year. You only pick once; alerts follow.' }),
+        dlgHeader('Seasons'),
+        el('p', { class: 'hint', text: 'Check everything you want on your year: games, harvests, migrations, anything with a season. You only pick once; alerts follow.' }),
         ul,
         el('h3', { text: 'Add your own' }),
         add,

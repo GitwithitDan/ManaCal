@@ -1,6 +1,6 @@
 # ManaCal
 
-Track the seasons that sustain you. A personal seasonal log: record what you find (date, place, habitat, notes), ManaCal attaches the weather, learns your own windows, adjusts them for how warm this year is running, and emails you when a watched species is coming into season.
+An almanac for every season: sports leagues (pro and college), harvests, foraging, fishing, wildlife, sky events and anything else that comes around each year, shown as windows on one year view. Scheduled seasons (sports, events) follow their published calendars. Nature seasons learn from your own log (date, place, habitat, notes), get adjusted for how warm this year is running, and you get an email when a season you follow is about to start.
 
 ## Layout
 

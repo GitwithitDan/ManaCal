@@ -6,6 +6,11 @@ const weather = require('./weather');
 const DEFAULT_LEAD = 7;
 const MAX_REF_YEARS = 5;
 
+const FIXED_CATEGORIES = ['sports', 'culture'];
+function isFixed(sp) {
+  return Boolean((sp.rcal && sp.rcal.fixed === true) || FIXED_CATEGORIES.includes(sp.category));
+}
+
 async function speciesFor(db, userId) {
   return db
     .collection('species')
@@ -81,7 +86,8 @@ async function buildDashboard(db, user, year) {
       isCurrentYear,
       currentCum: curves ? curves.currentCum : null,
       refCums: curves ? curves.refCums : null,
-      shift
+      shift,
+      fixed: isFixed(sp)
     });
     const status = isCurrentYear ? engine.statusFor(pred.window, todayDoy, n, leadDays) : null;
     rows.push({

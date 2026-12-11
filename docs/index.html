@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; connect-src 'self' https: https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>ManaCal: track the seasons that sustain you</title>
-  <meta name="description" content="Log your own finds, learn your own seasons, and get told when they are ripe again.">
-  <link rel="stylesheet" href="styles.css?v=202612110826">
+  <title>ManaCal: an almanac for every season</title>
+  <meta name="description" content="Every season you care about on one year: sports, harvests, migrations and more. Get told when each one is coming back.">
+  <link rel="stylesheet" href="styles.css?v=202612111200">
 </head>
 <body>
   <header class="top">
     <div class="brand">
       <h1>ManaCal</h1>
-      <p class="tag">Track the seasons that sustain you</p>
+      <p class="tag">An almanac for every season</p>
     </div>
     <nav id="nav" class="nav" hidden>
       <div class="yearnav">
@@ -21,8 +21,8 @@
         <span id="yearLabel" class="year"></span>
         <button id="nextYear" class="ghost" aria-label="Next year">›</button>
       </div>
-      <button id="logBtn" class="primary">Log a find</button>
-      <button id="speciesBtn">Species</button>
+      <button id="logBtn" class="primary">Log</button>
+      <button id="speciesBtn">Seasons</button>
       <button id="settingsBtn">Settings</button>
       <button id="signOutBtn" class="ghost">Sign out</button>
     </nav>
@@ -31,30 +31,30 @@
   <main id="main">
     <section id="loginView" class="landing" hidden>
       <div class="hero">
-        <p class="eyebrow">A field almanac for foragers, anglers &amp; gardeners</p>
-        <h2 class="headline">Know when the woods<br>are <em>ready</em>.</h2>
-        <p class="lede">ManaCal keeps your seasons as windows, not dates. Log what you find and where. It learns your own timing, adjusts for this year&rsquo;s warmth, and tells you when a season is coming back around.</p>
+        <p class="eyebrow">An almanac for everything that comes in seasons</p>
+        <h2 class="headline">Every season you care about, <br class="wide-br">on <em>one</em> year.</h2>
+        <p class="lede">Football and hockey, March Madness, strawberry picking, morel weekends, the Perseids. ManaCal shows them as windows, not dates, so you can see what&rsquo;s on now, what&rsquo;s coming, and what overlaps. Follow the ones you love and get a heads-up before each one comes back around.</p>
 
         <figure class="ribbon" id="heroRibbon" aria-label="Example seasonal windows across one year">
           <div class="rb-months" aria-hidden="true"><span class="rb-name"></span><span class="rb-mgrid"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></span></div>
           <ul class="rb-rows">
-          <li><span class="rb-name">Ramps</span><span class="rb-track"><i class="rb-band plants" style="--s:3.0;--e:4.5"></i></span></li>
+          <li><span class="rb-name">NFL</span><span class="rb-track"><i class="rb-band sports" style="--s:8.27;--e:12"></i><i class="rb-band sports" style="--s:0;--e:1.45"></i></span></li>
+          <li><span class="rb-name">March Madness</span><span class="rb-track"><i class="rb-band sports" style="--s:2.45;--e:3.15"></i></span></li>
+          <li><span class="rb-name">MLB</span><span class="rb-track"><i class="rb-band sports" style="--s:2.8;--e:10"></i></span></li>
+          <li><span class="rb-name">College football</span><span class="rb-track"><i class="rb-band sports" style="--s:7.9;--e:12"></i><i class="rb-band sports" style="--s:0;--e:0.8"></i></span></li>
           <li><span class="rb-name">Morels</span><span class="rb-track"><i class="rb-band fungi" style="--s:3.4;--e:4.9"></i></span></li>
           <li><span class="rb-name">Strawberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:5.2;--e:6.1"></i></span></li>
-          <li><span class="rb-name">Black raspberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:5.8;--e:6.8"></i></span></li>
-          <li><span class="rb-name">Chanterelles</span><span class="rb-track"><i class="rb-band fungi" style="--s:6.3;--e:8.8"></i></span></li>
-          <li><span class="rb-name">Blackberries</span><span class="rb-track"><i class="rb-band fruit" style="--s:7.0;--e:8.4"></i></span></li>
-          <li><span class="rb-name">Hen of the woods</span><span class="rb-track"><i class="rb-band fungi" style="--s:8.4;--e:10.2"></i></span></li>
-          <li><span class="rb-name">Persimmons</span><span class="rb-track"><i class="rb-band fruit" style="--s:9.3;--e:10.9"></i></span></li>
+          <li><span class="rb-name">Perseid meteors</span><span class="rb-track"><i class="rb-band sky" style="--s:6.55;--e:7.8"></i></span></li>
+          <li><span class="rb-name">Fall foliage</span><span class="rb-track"><i class="rb-band plants" style="--s:8.8;--e:10.3"></i></span></li>
           </ul>
           <div class="rb-today" id="heroToday" aria-hidden="true"><b>Today</b></div>
-          <figcaption>Example windows for the Northeast. Your finds redraw them for your own ground.</figcaption>
+          <figcaption>Example windows. Sports follow the league calendars; nature seasons adjust to your own records and this year&rsquo;s weather.</figcaption>
         </figure>
 
         <ol class="steps">
-          <li><b>Log a find</b><span>Species, date and a rough spot. Ten seconds in the field.</span></li>
-          <li><b>See your seasons</b><span>A year at a glance, drawn from your own records.</span></li>
-          <li><b>Get the nudge</b><span>An email when a window is about to open again.</span></li>
+          <li><b>Pick your seasons</b><span>Leagues, harvests, migrations, sky events, or add your own.</span></li>
+          <li><b>See the whole year</b><span>What&rsquo;s on now, what&rsquo;s next, and what overlaps.</span></li>
+          <li><b>Get the nudge</b><span>An email when a season you follow is about to start.</span></li>
         </ol>
       </div>
 
@@ -82,7 +82,7 @@
         <span><i class="sw sw-baseline"></i>General season</span>
         <span><i class="sw sw-personal"></i>Your logged window</span>
         <span><i class="sw sw-predicted"></i>Predicted this year</span>
-        <span><i class="sw sw-find"></i>Your find</span>
+        <span><i class="sw sw-find"></i>Your entry</span>
         <span><i class="sw sw-today"></i>Today</span>
       </div>
     </section>
@@ -94,11 +94,11 @@
 
   <footer class="foot">
     <span>Weather data by <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo.com</a>.</span>
-    <span>General seasons are rough regional guides. Your own log decides. Never eat anything you have not positively identified.</span>
+    <span>Sports dates follow published league calendars and shift each year. Nature seasons are rough regional guides; your own log decides. Never eat anything you have not positively identified.</span>
   </footer>
 
-  <script src="config.js?v=202612110826"></script>
-  <script src="meeus.js?v=202612110826"></script>
-  <script src="app.js?v=202612110826"></script>
+  <script src="config.js?v=202612111200"></script>
+  <script src="meeus.js?v=202612111200"></script>
+  <script src="app.js?v=202612111200"></script>
 </body>
 </html>

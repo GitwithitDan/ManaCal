@@ -232,7 +232,8 @@ app.get(
   })
 );
 
-const CATEGORIES = ['fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
+const CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
+const FIXED_CATEGORIES = ['sports', 'culture'];
 app.post(
   '/species',
   wrap(requireUser),
@@ -246,7 +247,8 @@ app.post(
     const em = engine.MONTHS.includes(b.seasonEnd) ? b.seasonEnd : null;
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'species';
     const id = `u-${String(req.user._id).slice(-8)}-${slug}`;
-    const rcal = { id, name, category, fuzzy_start: true, fuzzy_end: true, recurrence: sm && em ? [{ pattern: 'annual', season_start: sm, season_end: em }] : [] };
+    const fixed = FIXED_CATEGORIES.includes(category);
+    const rcal = { id, name, category, fixed, fuzzy_start: !fixed, fuzzy_end: !fixed, recurrence: sm && em ? [{ pattern: 'annual', season_start: sm, season_end: em }] : [] };
     try {
       await db.collection('species').insertOne({ _id: id, ownerId: String(req.user._id), name, category, rcal, source: 'user' });
     } catch (err) {
