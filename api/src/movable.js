@@ -4,10 +4,13 @@
 //
 // .rcal extension (ManaCal v0.2):
 //   { "pattern": "annual", "movable": {
-//       "calendar": "hebrew" | "islamic" | "chinese" | "easter",   // chinese = days from Lunar New Year (2020-2036)
+//       "calendar": "hebrew" | "islamic" | "chinese" | "easter" | "orthodox" | "gregorian" | "table",   // chinese = days from Lunar New Year (2020-2036)
 //       "start": { "month": "Kislev", "day": 25, "offset": -1 },   // lunar anchor (month + day, offset in days)
 //       "start": { "offset": -46 },                                // easter anchor (days from Easter Sunday)
 //       "start": { "fixed": { "month": "jan", "day": 6 } },        // fixed Gregorian anchor
+//       "start": { "nth": { "month": "mar", "weekday": 0, "n": 2 } },  // 2nd Sunday of March (n=-1: last)
+//       "start": { "onOrBefore": { "month": "dec", "day": 3, "weekday": 0 } },  // Sunday on or before Dec 3
+//       "start": { "dates": { "2027": "10-27" } },                 // verified year table (calendar "table")
 //       "length_days": 8,                                          // OR "end": { ...anchor }
 //   } }
 // If a lunar date occurs twice in one Gregorian year (Islamic months drift about 11 days a year), the first
@@ -35,7 +38,9 @@ function lunarNewYearMs(year) {
 }
 const HEBREW_MONTHS = ['Tishri', 'Heshvan', 'Kislev', 'Tevet', 'Shevat', 'Adar', 'Nisan', 'Iyar', 'Sivan', 'Tamuz', 'Av', 'Elul'];
 const ISLAMIC_MONTHS = ['Muharram', 'Safar', 'Rabi I', 'Rabi II', 'Jumada I', 'Jumada II', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
-const CALENDAR_IDS = ['hebrew', 'islamic', 'chinese', 'easter'];
+// Calendars a signed-in user can pick in the window form. The rest are library-only.
+const USER_CALENDARS = ['hebrew', 'islamic', 'chinese', 'easter'];
+const CALENDAR_IDS = USER_CALENDARS.concat(['orthodox', 'gregorian', 'table']);
 
 const formatters = {};
 function fmt(cal) {
@@ -75,6 +80,34 @@ function easterMs(year) {
   return Date.UTC(year, month - 1, day);
 }
 
+// Orthodox Easter Sunday: Julian computus (Meeus), shifted 13 days to the Gregorian calendar (valid 1900-2099).
+function orthodoxEasterMs(year) {
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31);
+  const day = ((d + e + 114) % 31) + 1;
+  return Date.UTC(year, month - 1, day + 13);
+}
+
+// nth weekday of a month (weekday 0=Sunday; n=-1 is the last one), UTC ms.
+function nthWeekdayMs(year, monthIdx, weekday, n) {
+  if (n > 0) {
+    const first = new Date(Date.UTC(year, monthIdx, 1)).getUTCDay();
+    return Date.UTC(year, monthIdx, 1 + ((weekday - first + 7) % 7) + (n - 1) * 7);
+  }
+  const last = new Date(Date.UTC(year, monthIdx + 1, 0));
+  return Date.UTC(year, monthIdx, last.getUTCDate() - ((last.getUTCDay() - weekday + 7) % 7));
+}
+
+// Closest `weekday` on or before a fixed date, UTC ms.
+function onOrBeforeMs(year, monthIdx, day, weekday) {
+  const t = Date.UTC(year, monthIdx, day);
+  return t - ((new Date(t).getUTCDay() - weekday + 7) % 7) * DAY;
+}
+
 const lunarCache = new Map();
 // First Gregorian date in `year` on which the given lunar month/day occurs, or null.
 function findLunar(cal, month, day, year) {
@@ -108,6 +141,27 @@ function resolveAnchor(calendar, a, year) {
     if (mi < 0 || !Number.isFinite(d)) return null;
     return Date.UTC(year, mi, d) + off * DAY;
   }
+  if (a.nth) {
+    const mi = MONTHS.indexOf(String(a.nth.month).toLowerCase().slice(0, 3));
+    const wd = Number(a.nth.weekday);
+    const n = Number(a.nth.n);
+    if (mi < 0 || !(wd >= 0 && wd <= 6) || !Number.isInteger(n) || n === 0 || n < -1 || n > 5) return null;
+    return nthWeekdayMs(year, mi, wd, n) + off * DAY;
+  }
+  if (a.onOrBefore) {
+    const mi = MONTHS.indexOf(String(a.onOrBefore.month).toLowerCase().slice(0, 3));
+    const wd = Number(a.onOrBefore.weekday);
+    const d = Number(a.onOrBefore.day);
+    if (mi < 0 || !(wd >= 0 && wd <= 6) || !Number.isFinite(d)) return null;
+    return onOrBeforeMs(year, mi, d, wd) + off * DAY;
+  }
+  if (calendar === 'table') {
+    const md = a.dates && a.dates[year];
+    if (!md) return null;
+    const [m, d] = String(md).split('-').map(Number);
+    return Date.UTC(year, m - 1, d) + off * DAY;
+  }
+  if (calendar === 'orthodox') return orthodoxEasterMs(year) + off * DAY;
   if (calendar === 'easter') return easterMs(year) + off * DAY;
   if (calendar === 'chinese') {
     const base = lunarNewYearMs(year);
@@ -138,7 +192,7 @@ function resolveMovable(m, year) {
 function sanitizeMovable(b) {
   if (!b || typeof b !== 'object') return { ok: false, error: 'Missing calendar settings.' };
   const calendar = b.calendar;
-  if (!CALENDAR_IDS.includes(calendar)) return { ok: false, error: 'Unknown calendar.' };
+  if (!USER_CALENDARS.includes(calendar)) return { ok: false, error: 'Unknown calendar.' };
   const len = Math.round(Number(b.lengthDays));
   if (!Number.isFinite(len) || len < 1 || len > 120) return { ok: false, error: 'Length must be 1 to 120 days.' };
   const off = Number.isFinite(Number(b.offset)) ? Math.round(Number(b.offset)) : 0;
@@ -161,4 +215,4 @@ function sanitizeMovable(b) {
   return { ok: true, value: { calendar, start, length_days: len } };
 }
 
-module.exports = { resolveMovable, sanitizeMovable, easterMs, findLunar, HEBREW_MONTHS, ISLAMIC_MONTHS, CALENDAR_IDS };
+module.exports = { resolveMovable, sanitizeMovable, easterMs, orthodoxEasterMs, findLunar, HEBREW_MONTHS, ISLAMIC_MONTHS, CALENDAR_IDS };

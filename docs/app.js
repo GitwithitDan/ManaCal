@@ -5,8 +5,8 @@
   var SESSION_KEY = 'manacal.session';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTH_KEYS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  var CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
-  var CAT_LABELS = { sports: 'Sports', culture: 'Culture & events', weather: 'Weather', sky: 'Sky', fungi: 'Mushrooms & fungi', plants: 'Plants & greens', fruit: 'Fruit & berries', nuts: 'Nuts', fish: 'Fish', wildlife: 'Wildlife', other: 'Other' };
+  var CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'vegetables', 'nuts', 'fish', 'hunting', 'wildlife', 'other'];
+  var CAT_LABELS = { sports: 'Sports', culture: 'Culture & events', weather: 'Weather', sky: 'Sky', fungi: 'Mushrooms & fungi', plants: 'Plants & greens', fruit: 'Fruit & berries', vegetables: 'Vegetables', nuts: 'Nuts', fish: 'Fish', hunting: 'Hunting', wildlife: 'Wildlife', other: 'Other' };
   function catLabel(c) { return CAT_LABELS[c] || c; }
   var BASIS_TEXT = {
     gdd: 'Predicted from your finds and this year’s warmth',

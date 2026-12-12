@@ -56,3 +56,57 @@ test('a user-built movable block resolves like a seed', () => {
   const w = e.rcalToWindow({ recurrence: [{ pattern: 'annual', movable: v }] }, 2027);
   assert.equal(e.dateFromDoy(2027, w.start), '2027-02-10');
 });
+
+// ---- library packs 1-6 ----
+const { orthodoxEasterMs, resolveMovable, sanitizeMovable } = m;
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const seed = (id) => seeds.find((b) => b.id === id).recurrence[0].movable;
+
+test('Orthodox Easter matches published dates (ACROD, OfficeHolidays)', () => {
+  assert.equal(iso(orthodoxEasterMs(2026)), '2026-04-12');
+  assert.equal(iso(orthodoxEasterMs(2027)), '2027-05-02');
+  assert.equal(iso(orthodoxEasterMs(2028)), '2028-04-16');
+  assert.equal(iso(orthodoxEasterMs(2029)), '2029-04-08');
+});
+
+test('US daylight saving and Advent resolve via nth-weekday anchors', () => {
+  const dst = (y) => resolveMovable(seed('us-daylight-saving'), y);
+  assert.deepEqual([iso(dst(2026).startMs), iso(dst(2026).endMs)], ['2026-03-08', '2026-11-01']);
+  assert.deepEqual([iso(dst(2027).startMs), iso(dst(2027).endMs)], ['2027-03-14', '2027-11-07']);
+  const adv = (y) => resolveMovable(seed('advent'), y);
+  assert.deepEqual([iso(adv(2026).startMs), iso(adv(2026).endMs)], ['2026-11-29', '2026-12-24']);
+  assert.equal(iso(adv(2027).startMs), '2027-11-28');
+  assert.equal(iso(adv(2028).startMs), '2028-12-03');
+});
+
+test('Jewish, Islamic, Orthodox and Hindu library holidays match published 2027 dates', () => {
+  const r = (id, y) => resolveMovable(seed(id), y);
+  assert.deepEqual([iso(r('rosh-hashanah', 2027).startMs), iso(r('rosh-hashanah', 2027).endMs)], ['2027-10-01', '2027-10-03']);
+  assert.deepEqual([iso(r('yom-kippur', 2027).startMs), iso(r('yom-kippur', 2027).endMs)], ['2027-10-10', '2027-10-11']);
+  assert.deepEqual([iso(r('eid-al-adha', 2027).startMs), iso(r('eid-al-adha', 2027).endMs)], ['2027-05-16', '2027-05-19']);
+  assert.deepEqual([iso(r('eastertide', 2027).startMs), iso(r('eastertide', 2027).endMs)], ['2027-03-28', '2027-05-16']);
+  assert.deepEqual([iso(r('orthodox-great-lent', 2027).startMs), iso(r('orthodox-great-lent', 2027).endMs)], ['2027-03-15', '2027-05-01']);
+  assert.deepEqual([iso(r('orthodox-holy-week', 2027).startMs), iso(r('orthodox-holy-week', 2027).endMs)], ['2027-04-25', '2027-05-02']);
+  assert.deepEqual([iso(r('diwali', 2027).startMs), iso(r('diwali', 2027).endMs)], ['2027-10-27', '2027-10-31']);
+  assert.deepEqual([iso(r('holi', 2027).startMs), iso(r('holi', 2027).endMs)], ['2027-03-21', '2027-03-22']);
+  assert.deepEqual([iso(r('sharad-navratri', 2027).startMs), iso(r('sharad-navratri', 2027).endMs)], ['2027-09-30', '2027-10-09']);
+  assert.equal(r('diwali', 2035), null, 'outside the verified table there is no window');
+});
+
+test('library seeds: unique ids, valid categories, every window sourced', () => {
+  const cats = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'vegetables', 'nuts', 'fish', 'hunting', 'wildlife', 'other'];
+  const ids = new Set();
+  for (const b of seeds) {
+    assert.ok(!ids.has(b.id), 'duplicate ' + b.id);
+    ids.add(b.id);
+    assert.ok(cats.includes(b.category), b.id + ' category');
+    assert.ok(b.source && b.source.length > 20, b.id + ' needs a source');
+    assert.ok(b.recurrence && b.recurrence[0].pattern === 'annual', b.id + ' recurrence');
+  }
+  assert.ok(seeds.filter((b) => b.category === 'vegetables').length >= 25);
+});
+
+test('sanitizeMovable still rejects library-only calendars', () => {
+  assert.equal(sanitizeMovable({ calendar: 'table', lengthDays: 3 }).ok, false);
+  assert.equal(sanitizeMovable({ calendar: 'orthodox', lengthDays: 3 }).ok, false);
+});

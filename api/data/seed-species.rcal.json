@@ -734,5 +734,1586 @@
         }
       }
     ]
+  },
+  {
+    "id": "quadrantids",
+    "name": "Quadrantid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Dec 28 to Jan 12, peak Jan 3-4",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "dec",
+        "season_end": "jan",
+        "season_start_day": 28,
+        "season_end_day": 12
+      }
+    ]
+  },
+  {
+    "id": "lyrids",
+    "name": "Lyrid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Apr 14 to Apr 30, peak Apr 22-23",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "apr",
+        "season_start_day": 14,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "eta-aquariids",
+    "name": "Eta Aquariid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Apr 19 to May 28, peak May 4-6",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may",
+        "season_start_day": 19,
+        "season_end_day": 28
+      }
+    ]
+  },
+  {
+    "id": "delta-aquariids",
+    "name": "Southern delta Aquariid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Jul 12 to Aug 23, peak late July",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "aug",
+        "season_start_day": 12,
+        "season_end_day": 23
+      }
+    ]
+  },
+  {
+    "id": "perseids",
+    "name": "Perseid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Jul 17 to Aug 24, peak Aug 12-13",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "aug",
+        "season_start_day": 17,
+        "season_end_day": 24
+      }
+    ]
+  },
+  {
+    "id": "orionids",
+    "name": "Orionid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Oct 2 to Nov 7, peak late October",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "nov",
+        "season_start_day": 2,
+        "season_end_day": 7
+      }
+    ]
+  },
+  {
+    "id": "leonids",
+    "name": "Leonid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Nov 6 to Nov 30, peak Nov 16-17",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "nov",
+        "season_end": "nov",
+        "season_start_day": 6,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "geminids",
+    "name": "Geminid meteors",
+    "category": "sky",
+    "fixed": true,
+    "source": "American Meteor Society / International Meteor Organization 2027 meteor shower calendar (amsmeteors.org/meteor-showers/meteor-shower-calendar/): active Dec 4 to Dec 17, peak Dec 13-14",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "dec",
+        "season_end": "dec",
+        "season_start_day": 4,
+        "season_end_day": 17
+      }
+    ]
+  },
+  {
+    "id": "atlantic-hurricane-season",
+    "name": "Atlantic hurricane season",
+    "category": "weather",
+    "fixed": true,
+    "source": "NOAA: season runs Jun 1 to Nov 30, statistical peak Sep 10 (noaa.gov 2026 Atlantic outlook)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "us-daylight-saving",
+    "name": "Daylight saving time (US)",
+    "category": "culture",
+    "source": "US federal schedule: 2nd Sunday in March to 1st Sunday in November. 2027: Mar 14 to Nov 7 (timeanddate.com; time.now)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "gregorian",
+          "start": {
+            "nth": {
+              "month": "mar",
+              "weekday": 0,
+              "n": 2
+            }
+          },
+          "end": {
+            "nth": {
+              "month": "nov",
+              "weekday": 0,
+              "n": 1
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rosh-hashanah",
+    "name": "Rosh Hashanah",
+    "category": "culture",
+    "source": "Hebrew 1-2 Tishrei, starts at sundown the evening before. 2027: Oct 1 sundown to Oct 3 nightfall (Chabad.org; Hebcal)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "hebrew",
+          "start": {
+            "month": "Tishri",
+            "day": 1,
+            "offset": -1
+          },
+          "length_days": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "yom-kippur",
+    "name": "Yom Kippur",
+    "category": "culture",
+    "source": "Hebrew 10 Tishrei, sundown to nightfall. 2027: Oct 10 sundown to Oct 11 nightfall (Chabad.org)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "hebrew",
+          "start": {
+            "month": "Tishri",
+            "day": 10,
+            "offset": -1
+          },
+          "length_days": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "eid-al-adha",
+    "name": "Eid al-Adha",
+    "category": "culture",
+    "source": "10 Dhul Hijjah and the three days after; expected May 16-19, 2027, may shift a day with moon sighting (Wego; Khaleej Times)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "islamic",
+          "start": {
+            "month": 12,
+            "day": 10
+          },
+          "length_days": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "advent",
+    "name": "Advent",
+    "category": "culture",
+    "source": "Fourth Sunday before Christmas through Dec 24. 2026: Nov 29; 2027: Nov 28 (Vanderbilt Lectionary; Catholic Church Times)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "gregorian",
+          "start": {
+            "onOrBefore": {
+              "month": "dec",
+              "day": 3,
+              "weekday": 0
+            }
+          },
+          "end": {
+            "fixed": {
+              "month": "dec",
+              "day": 24
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "eastertide",
+    "name": "Eastertide (Easter to Pentecost)",
+    "category": "culture",
+    "source": "Easter Sunday through Pentecost, 50 days. 2027: Mar 28 to May 16 (Catholic Church Times liturgical dates)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "easter",
+          "start": {
+            "offset": 0
+          },
+          "length_days": 50
+        }
+      }
+    ]
+  },
+  {
+    "id": "orthodox-great-lent",
+    "name": "Orthodox Great Lent",
+    "category": "culture",
+    "source": "Clean Monday through Holy Saturday. 2026: Feb 23 start; 2027: Mar 15 start, Pascha May 2 (ACROD movable feasts; OfficeHolidays)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "orthodox",
+          "start": {
+            "offset": -48
+          },
+          "length_days": 48
+        }
+      }
+    ]
+  },
+  {
+    "id": "orthodox-holy-week",
+    "name": "Orthodox Holy Week",
+    "category": "culture",
+    "source": "Palm Sunday through Pascha. 2027: Apr 25 to May 2 (ACROD movable feasts)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "orthodox",
+          "start": {
+            "offset": -7
+          },
+          "length_days": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "diwali",
+    "name": "Diwali (five days)",
+    "category": "culture",
+    "source": "Dhanteras through Bhai Dooj, centred on Lakshmi Puja: Nov 8 2026, Oct 29 2027, Oct 17 2028, Nov 5 2029 (Almanac.com; Public Holidays India). Verified for 2026-2029 only",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "table",
+          "start": {
+            "dates": {
+              "2026": "11-06",
+              "2027": "10-27",
+              "2028": "10-15",
+              "2029": "11-03"
+            }
+          },
+          "length_days": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "holi",
+    "name": "Holi",
+    "category": "culture",
+    "source": "Holika Dahan the evening before Holi: Holi Mar 3 2026 (HinduTone), Mar 22 2027 (AstroSage, Jagannath Hora). Verified for 2026-2027 only",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "table",
+          "start": {
+            "dates": {
+              "2026": "03-02",
+              "2027": "03-21"
+            }
+          },
+          "length_days": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "sharad-navratri",
+    "name": "Sharad Navratri",
+    "category": "culture",
+    "source": "Nine nights ending in Dussehra: Oct 11-20 2026 (HinduTone); Sep 30 to Oct 9 2027 (AstroSage, Hindu-Blog). Verified for 2026-2027 only",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "table",
+          "start": {
+            "dates": {
+              "2026": "10-11",
+              "2027": "09-30"
+            }
+          },
+          "length_days": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "humpback-whales-ny",
+    "name": "Humpback whale sightings (NY Bight)",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "National Geographic: peak humpback sightings April through December; tours run mid-May to November (ABC7 NY; Rove.me)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "dec",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "nyc-spring-migration",
+    "name": "Songbird migration, spring (NYC)",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NYC Parks: peak songbird migration mid-April to mid-May; Central Park Conservancy: height late April and May",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "may",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "nyc-fall-migration",
+    "name": "Songbird migration, fall (NYC)",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NYC Parks: peak fall migration often mid-August to mid-October",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "oct",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "hawk-migration",
+    "name": "Hawk migration",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "Hawk Mountain Sanctuary: autumn hawkwatch Aug 15 to Dec 15, broad-wing peak mid-September",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "dec",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "monarch-migration",
+    "name": "Monarch migration",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "Monarch Watch via Farmers’ Almanac: leaves the north in August, reaches Mexico late October to November",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "horseshoe-crab-spawn",
+    "name": "Horseshoe crab spawn",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "Delaware DNREC: late April through June, peak in May",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun",
+        "season_start_day": 25,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "whitetail-rut-ny",
+    "name": "Whitetail deer rut (peak breeding)",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NY DEC: peak of deer breeding falls around the 2nd to 3rd week of November",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "nov",
+        "season_end": "nov",
+        "season_start_day": 8,
+        "season_end_day": 21
+      }
+    ]
+  },
+  {
+    "id": "fireflies",
+    "name": "Fireflies",
+    "category": "wildlife",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "Xerces Society via WBUR: active from Memorial Day into late July; mid-Atlantic peak late May to mid-July (Washington Times). Shifts 2-3 weeks with spring weather",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "jul",
+        "season_start_day": 25,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "fall-foliage-adirondacks",
+    "name": "Fall foliage peak (Adirondacks)",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "I LOVE NY foliage reports: color starts late September in the Adirondacks; Almanac.com; upstate peaks first weeks of October",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "oct",
+        "season_start_day": 25,
+        "season_end_day": 12
+      }
+    ]
+  },
+  {
+    "id": "fall-foliage-nyc",
+    "name": "Fall foliage peak (NYC and Long Island)",
+    "category": "plants",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "I LOVE NY / 6sqft: Central Park typically peaks late October or early November; Fox 5: early November in NYC suburbs",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "nov",
+        "season_start_day": 22,
+        "season_end_day": 8
+      }
+    ]
+  },
+  {
+    "id": "ny-trout-harvest",
+    "name": "Inland trout season (NY harvest)",
+    "category": "fish",
+    "fixed": true,
+    "source": "NY DEC statewide seasons: trout in inland streams April 1 to Oct 15; catch-and-release, artificial lures only, Oct 16 to Mar 31",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "ny-black-bass-harvest",
+    "name": "Black bass season (NY harvest)",
+    "category": "fish",
+    "fixed": true,
+    "source": "NY DEC press release 2026: largemouth and smallmouth harvest season June 15 to Nov 30; catch-and-release Dec 1 to June 14",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "nov",
+        "season_start_day": 15,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "ny-deer-bow-south",
+    "name": "Deer bowhunting, Southern Zone (NY)",
+    "category": "hunting",
+    "fixed": true,
+    "source": "NY DEC 2026 big game press release: early bow season Oct 1 to Nov 20 in most of the Southern Zone",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 20
+      }
+    ]
+  },
+  {
+    "id": "ny-deer-regular-south",
+    "name": "Deer regular season, Southern Zone (NY)",
+    "category": "hunting",
+    "fixed": true,
+    "source": "NY DEC 2026-27 Southern Zone regular firearms season Nov 21 to Dec 13",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "nov",
+        "season_end": "dec",
+        "season_start_day": 21,
+        "season_end_day": 13
+      }
+    ]
+  },
+  {
+    "id": "ny-deer-regular-north",
+    "name": "Deer regular season, Northern Zone (NY)",
+    "category": "hunting",
+    "fixed": true,
+    "source": "NY DEC 2026 big game press release: Northern Zone regular firearms Oct 24 to Dec 6",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "dec",
+        "season_start_day": 24,
+        "season_end_day": 6
+      }
+    ]
+  },
+  {
+    "id": "ny-spring-turkey",
+    "name": "Spring turkey season (NY)",
+    "category": "hunting",
+    "fixed": true,
+    "source": "NY DEC spring turkey May 1-31 statewide (HuntingLocator 2026-27 summary; StateOutdoors)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "may",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-asparagus",
+    "name": "Asparagus",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun",
+        "season_start_day": 15,
+        "season_end_day": 25
+      }
+    ]
+  },
+  {
+    "id": "veg-snap-beans",
+    "name": "Green beans",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "oct",
+        "season_start_day": 15,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-beets",
+    "name": "Beets",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-broccoli-spring",
+    "name": "Broccoli (June crop)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jun",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-broccoli-fall",
+    "name": "Broccoli (fall crop)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "oct",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-cabbage",
+    "name": "Cabbage",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-carrots",
+    "name": "Carrots",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-cauliflower",
+    "name": "Cauliflower",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-chard",
+    "name": "Swiss chard",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-collards",
+    "name": "Collard greens",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "nov",
+        "season_start_day": 15,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-cucumbers",
+    "name": "Cucumbers",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "sep",
+        "season_start_day": 25,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-eggplant",
+    "name": "Eggplant",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-garlic",
+    "name": "Garlic",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "dec",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-garlic-scapes",
+    "name": "Garlic scapes",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "may",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-kale-spring",
+    "name": "Kale (spring)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-kale-fall",
+    "name": "Kale (fall)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-lettuce-spring",
+    "name": "Lettuce (spring)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-lettuce-fall",
+    "name": "Lettuce (fall)",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-lima-beans",
+    "name": "Lima beans",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-okra",
+    "name": "Okra",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-onions",
+    "name": "Onions",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "oct",
+        "season_start_day": 25,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-parsnips",
+    "name": "Parsnips",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "dec",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-peas",
+    "name": "Peas",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "jul",
+        "season_start_day": 15,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-peppers",
+    "name": "Peppers",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-potatoes",
+    "name": "Potatoes",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "dec",
+        "season_start_day": 1,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "veg-pumpkins",
+    "name": "Pumpkins",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov",
+        "season_start_day": 15,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-scallions",
+    "name": "Scallions",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "dec",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "veg-summer-squash",
+    "name": "Squash",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 7
+      }
+    ]
+  },
+  {
+    "id": "veg-spinach",
+    "name": "Spinach",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "jun",
+        "season_start_day": 15,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-sweet-corn",
+    "name": "Sweet corn",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "sep",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "veg-tomatoes",
+    "name": "Tomatoes",
+    "category": "vegetables",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "oct",
+        "season_start_day": 1,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "fruit-apples",
+    "name": "Apples",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "dec",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "fruit-blackberries",
+    "name": "Blackberries (farm-grown)",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "aug",
+        "season_start_day": 1,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "fruit-blueberries",
+    "name": "Blueberries (cultivated)",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jul",
+        "season_start_day": 15,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "fruit-cherries",
+    "name": "Cherries",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jun",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "fruit-cranberries",
+    "name": "Cranberries",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "nov",
+        "season_start_day": 25,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "fruit-grapes",
+    "name": "Grapes",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "sep",
+        "season_start_day": 25,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "fruit-peaches",
+    "name": "Peaches and nectarines",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "sep",
+        "season_start_day": 1,
+        "season_end_day": 25
+      }
+    ]
+  },
+  {
+    "id": "fruit-pears",
+    "name": "Pears",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "sep",
+        "season_start_day": 1,
+        "season_end_day": 7
+      }
+    ]
+  },
+  {
+    "id": "fruit-plums",
+    "name": "Plums",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "sep",
+        "season_start_day": 1,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "fruit-strawberries",
+    "name": "Strawberries",
+    "category": "fruit",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "NJ Dept. of Agriculture Jersey Fresh 2024 seasonality chart (nj.gov), read via NJ 101.5 write-up; Northeast US; mid-month edges rounded",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "jun",
+        "season_start_day": 15,
+        "season_end_day": 15
+      }
+    ]
+  },
+  {
+    "id": "maple-sugaring",
+    "name": "Maple sugaring",
+    "category": "culture",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "source": "Northern Woodlands: tapping from early February, done by early April",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "feb",
+        "season_end": "apr",
+        "season_start_day": 1,
+        "season_end_day": 5
+      }
+    ]
+  },
+  {
+    "id": "la-liga",
+    "name": "La Liga",
+    "category": "sports",
+    "fixed": true,
+    "source": "LaLiga 2026/27: opens Aug 15, final matchday May 30, 2027 (beIN Sports; LaLiga.com)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "may",
+        "season_start_day": 15,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "bundesliga",
+    "name": "Bundesliga",
+    "category": "sports",
+    "fixed": true,
+    "source": "DFL 2026/27: matchday 1 Aug 28, matchday 34 May 22, 2027 (Bundesliga.com)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "may",
+        "season_start_day": 28,
+        "season_end_day": 22
+      }
+    ]
+  },
+  {
+    "id": "serie-a",
+    "name": "Serie A",
+    "category": "sports",
+    "fixed": true,
+    "source": "Lega Serie A 2026/27: opens Aug 22, final round May 30, 2027 (beIN Sports; Inter.it)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "may",
+        "season_start_day": 22,
+        "season_end_day": 30
+      }
+    ]
+  },
+  {
+    "id": "champions-league",
+    "name": "UEFA Champions League",
+    "category": "sports",
+    "fixed": true,
+    "source": "UEFA 2026/27: league phase from Sep 8, final Jun 5, 2027 in Madrid (UEFA.com)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "sep",
+        "season_end": "jun",
+        "season_start_day": 8,
+        "season_end_day": 5
+      }
+    ]
+  },
+  {
+    "id": "formula-1",
+    "name": "Formula 1",
+    "category": "sports",
+    "fixed": true,
+    "source": "FIA 2027 calendar: 24 rounds, Bahrain Mar 12-14 to Abu Dhabi Dec 10-12 (formula1.com). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "mar",
+        "season_end": "dec",
+        "season_start_day": 12,
+        "season_end_day": 12
+      }
+    ]
+  },
+  {
+    "id": "nascar-cup",
+    "name": "NASCAR Cup Series",
+    "category": "sports",
+    "fixed": true,
+    "source": "NASCAR 2027: Clash Feb 13, Daytona 500 Feb 21, championship race Nov 14 at Homestead-Miami (nascar.com)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "feb",
+        "season_end": "nov",
+        "season_start_day": 13,
+        "season_end_day": 14
+      }
+    ]
+  },
+  {
+    "id": "australian-open",
+    "name": "Australian Open",
+    "category": "sports",
+    "fixed": true,
+    "source": "Melbourne Park 2027: main draw Jan 17-31, qualifying week Jan 11-16 (melbournepark.com.au; ATP). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jan",
+        "season_end": "jan",
+        "season_start_day": 17,
+        "season_end_day": 31
+      }
+    ]
+  },
+  {
+    "id": "french-open",
+    "name": "French Open (Roland-Garros)",
+    "category": "sports",
+    "fixed": true,
+    "source": "ATP/WTA 2027 calendar: May 23 to Jun 6 (tennismajors.com). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "jun",
+        "season_start_day": 23,
+        "season_end_day": 6
+      }
+    ]
+  },
+  {
+    "id": "wimbledon",
+    "name": "Wimbledon",
+    "category": "sports",
+    "fixed": true,
+    "source": "ATP 2027 calendar: Jun 28 to Jul 11 (atptour.com). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jul",
+        "season_start_day": 28,
+        "season_end_day": 11
+      }
+    ]
+  },
+  {
+    "id": "us-open-tennis",
+    "name": "US Open (tennis)",
+    "category": "sports",
+    "fixed": true,
+    "source": "ATP/WTA 2027 calendar: Aug 29 to Sep 12 (tennismajors.com). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "aug",
+        "season_end": "sep",
+        "season_start_day": 29,
+        "season_end_day": 12
+      }
+    ]
+  },
+  {
+    "id": "masters",
+    "name": "The Masters",
+    "category": "sports",
+    "fixed": true,
+    "source": "PGA Tour 2027: Apr 8-11 at Augusta National (pgatour.com; Sky Sports). Dates shown for 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "apr",
+        "season_end": "apr",
+        "season_start_day": 8,
+        "season_end_day": 11
+      }
+    ]
+  },
+  {
+    "id": "pga-championship",
+    "name": "PGA Championship",
+    "category": "sports",
+    "fixed": true,
+    "source": "2027: May 20-23 at PGA Frisco (Sky Sports golf majors 2027)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "may",
+        "season_end": "may",
+        "season_start_day": 20,
+        "season_end_day": 23
+      }
+    ]
+  },
+  {
+    "id": "us-open-golf",
+    "name": "U.S. Open (golf)",
+    "category": "sports",
+    "fixed": true,
+    "source": "2027: Jun 17-20 at Pebble Beach (PGA Tour; CBS Sports)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jun",
+        "season_end": "jun",
+        "season_start_day": 17,
+        "season_end_day": 20
+      }
+    ]
+  },
+  {
+    "id": "the-open",
+    "name": "The Open Championship",
+    "category": "sports",
+    "fixed": true,
+    "source": "2027: Jul 15-18 at St Andrews Old Course (Sky Sports; PGA Tour)",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "season_start": "jul",
+        "season_end": "jul",
+        "season_start_day": 15,
+        "season_end_day": 18
+      }
+    ]
   }
 ]

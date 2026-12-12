@@ -233,7 +233,7 @@ app.get(
   })
 );
 
-const CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'nuts', 'fish', 'wildlife', 'other'];
+const CATEGORIES = ['sports', 'culture', 'weather', 'sky', 'fungi', 'plants', 'fruit', 'vegetables', 'nuts', 'fish', 'hunting', 'wildlife', 'other'];
 const FIXED_CATEGORIES = ['sports', 'culture'];
 app.post(
   '/species',
