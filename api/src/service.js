@@ -41,7 +41,11 @@ async function buildDashboard(db, user, year) {
   const currentYear = Number(todayStr.slice(0, 4));
   const isCurrentYear = year === currentYear;
   const n = engine.daysInYear(year);
-  const todayDoy = isCurrentYear ? engine.doyFromDate(todayStr) : null;
+  // "Today" follows the viewed year: same month and day, so ripe/soon/later reads as of that date in that year.
+  const mdToday = todayStr.slice(5);
+  const projected = mdToday === '02-29' && !engine.isLeap(year) ? '02-28' : mdToday;
+  const todayInYear = `${year}-${projected}`;
+  const todayDoy = engine.doyFromDate(todayInYear);
   const userId = String(user._id);
 
   const [species, finds, watch] = await Promise.all([
@@ -89,7 +93,7 @@ async function buildDashboard(db, user, year) {
       shift,
       fixed: isFixed(sp)
     });
-    const status = isCurrentYear ? engine.statusFor(pred.window, todayDoy, n, leadDays) : null;
+    const status = engine.statusFor(pred.window, todayDoy, n, leadDays);
     rows.push({
       species: { id: sp._id, name: sp.name, category: sp.category, custom: sp.ownerId != null, source: sp.source || null },
       watched,
@@ -100,7 +104,7 @@ async function buildDashboard(db, user, year) {
       basis: pred.basis,
       gddRange: pred.gddRange || null,
       status,
-      daysUntil: isCurrentYear && pred.window ? engine.daysUntil(pred.window, todayDoy, n) : null,
+      daysUntil: pred.window ? engine.daysUntil(pred.window, todayDoy, n) : null,
       finds: spFinds.map((f) => ({
         id: String(f._id),
         date: f.date,
@@ -121,7 +125,8 @@ async function buildDashboard(db, user, year) {
   return {
     year,
     daysInYear: n,
-    today: isCurrentYear ? todayStr : null,
+    today: todayInYear,
+    isCurrentYear,
     todayDoy,
     seasonShift: shift,
     refYears: curves ? curves.refYears : [],

@@ -5,6 +5,7 @@ const { connect } = require('./db');
 const auth = require('./auth');
 const mail = require('./mail');
 const engine = require('./engine');
+const movable = require('./movable');
 const weather = require('./weather');
 const { buildDashboard, speciesFor } = require('./service');
 const { startScheduler } = require('./alerts');
@@ -243,12 +244,29 @@ app.post(
     const name = str(b.name, 80);
     const category = CATEGORIES.includes(b.category) ? b.category : 'other';
     if (!name) return res.status(400).json({ error: 'Name is required.' });
-    const sm = engine.MONTHS.includes(b.seasonStart) ? b.seasonStart : null;
-    const em = engine.MONTHS.includes(b.seasonEnd) ? b.seasonEnd : null;
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'species';
     const id = `u-${String(req.user._id).slice(-8)}-${slug}`;
-    const fixed = FIXED_CATEGORIES.includes(category);
-    const rcal = { id, name, category, fixed, fuzzy_start: !fixed, fuzzy_end: !fixed, recurrence: sm && em ? [{ pattern: 'annual', season_start: sm, season_end: em }] : [] };
+    // A user-made window repeats on the same dates, or moves with another calendar (Hebrew, Islamic, Chinese, Easter).
+    const fixed = FIXED_CATEGORIES.includes(category) || b.fuzzy === false;
+    const fuzzy = !fixed;
+    let recurrence = [];
+    if (b.movable) {
+      const m = movable.sanitizeMovable(b.movable);
+      if (!m.ok) return res.status(400).json({ error: m.error });
+      recurrence = [{ pattern: 'annual', movable: m.value }];
+    } else {
+      const sm = engine.MONTHS.includes(b.seasonStart) ? b.seasonStart : null;
+      const em = engine.MONTHS.includes(b.seasonEnd) ? b.seasonEnd : null;
+      if (sm && em) {
+        const r = { pattern: 'annual', season_start: sm, season_end: em };
+        const sd = Number.parseInt(b.seasonStartDay, 10);
+        const ed = Number.parseInt(b.seasonEndDay, 10);
+        if (Number.isFinite(sd) && sd >= 1 && sd <= 31) r.season_start_day = sd;
+        if (Number.isFinite(ed) && ed >= 1 && ed <= 31) r.season_end_day = ed;
+        recurrence = [r];
+      }
+    }
+    const rcal = { id, name, category, fixed, fuzzy_start: fuzzy, fuzzy_end: fuzzy, recurrence };
     try {
       await db.collection('species').insertOne({ _id: id, ownerId: String(req.user._id), name, category, rcal, source: 'user' });
     } catch (err) {

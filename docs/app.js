@@ -195,11 +195,24 @@
 
   // ---------- data ----------
   function loadDashboard() {
-    $('yearLabel').textContent = state.year;
+    syncYearSelect();
     return api('/dashboard?year=' + state.year).then(function (d) {
       state.dash = d;
       render();
     }).catch(function (err) { notice(err.message); });
+  }
+  function syncYearSelect() {
+    var sel = $('yearSelect');
+    if (!sel) return;
+    var have = {};
+    Array.prototype.forEach.call(sel.options, function (o) { have[o.value] = true; });
+    if (!sel.options.length) {
+      var cur = new Date().getFullYear();
+      for (var y = cur - 10; y <= cur + 20; y++) sel.appendChild(el('option', { value: String(y), text: String(y) }));
+    } else if (!have[String(state.year)]) {
+      sel.appendChild(el('option', { value: String(state.year), text: String(state.year) }));
+    }
+    sel.value = String(state.year);
   }
   function loadSpecies() {
     return api('/species').then(function (s) { state.species = s; return s; });
@@ -234,11 +247,13 @@
     var strip = $('ripeStrip');
     clear(strip);
     if (!d.today) return;
+    var tp = d.today.split('-');
+    var onDate = d.isCurrentYear ? '' : ' on ' + MONTHS[Number(tp[1]) - 1] + ' ' + Number(tp[2]);
     d.rows.forEach(function (r) {
       if (r.status !== 'ripe' && r.status !== 'soon') return;
       var text = r.status === 'ripe'
-        ? [el('b', { text: r.species.name }), ' in season now']
-        : [el('b', { text: r.species.name }), ' in about ' + r.daysUntil + ' day' + (r.daysUntil === 1 ? '' : 's')];
+        ? [el('b', { text: r.species.name }), d.isCurrentYear ? ' in season now' : ' in season' + onDate]
+        : [el('b', { text: r.species.name }), ' in about ' + r.daysUntil + ' day' + (r.daysUntil === 1 ? '' : 's') + (d.isCurrentYear ? '' : ' from' + onDate)];
       strip.appendChild(el('button', { class: 'chip ' + r.status, type: 'button', onclick: function () { openDetail(r); } }, text));
     });
   }
@@ -320,7 +335,7 @@
   }
 
   function todayLine(doy, n) {
-    var t = el('div', { class: 'todayline', title: 'Today' });
+    var t = el('div', { class: 'todayline', title: state.dash && !state.dash.isCurrentYear ? 'Today\u2019s date in ' + state.year : 'Today' });
     t.style.left = pct(doy + 0.5, n) + '%';
     return t;
   }
@@ -448,17 +463,73 @@
 
       var name = el('input', { type: 'text', maxlength: '80', required: true });
       var cat = el('select', {}, CATEGORIES.map(function (c) { return el('option', { value: c, text: catLabel(c) }); }));
-      var sm = el('select', {}, el('option', { value: '', text: '—' }), MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); }));
-      var em = el('select', {}, el('option', { value: '', text: '—' }), MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); }));
+      function monthSel() { return el('select', {}, MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); })); }
+      function dayIn(v) { return el('input', { type: 'number', min: '1', max: '31', value: String(v) }); }
+      var CALS = [['fixed', 'Same dates every year'], ['hebrew', 'Follows the Hebrew calendar'], ['islamic', 'Follows the Islamic calendar'],
+        ['chinese', 'Counts from Lunar New Year'], ['easter', 'Counts from Easter']];
+      var mode = el('select', {}, CALS.map(function (c) { return el('option', { value: c[0], text: c[1] }); }));
+      var sm = monthSel(); var sd = dayIn(1); var em = monthSel(); var ed = dayIn(31);
+      em.value = 'dec';
+      var fixedBox = el('div', {},
+        el('div', { class: 'row2' }, el('label', {}, 'Starts (month)', sm), el('label', {}, 'Starts (day)', sd)),
+        el('div', { class: 'row2' }, el('label', {}, 'Ends (month)', em), el('label', {}, 'Ends (day)', ed)));
+      var HEB = ['Tishri', 'Heshvan', 'Kislev', 'Tevet', 'Shevat', 'Adar', 'Nisan', 'Iyar', 'Sivan', 'Tamuz', 'Av', 'Elul'];
+      var ISL = ['Muharram', 'Safar', 'Rabi I', 'Rabi II', 'Jumada I', 'Jumada II', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
+      var lm = el('select', {});
+      var ld = el('input', { type: 'number', min: '1', max: '30', value: '1' });
+      var sundown = el('input', { type: 'checkbox' });
+      var lunarBox = el('div', {},
+        el('div', { class: 'row2' }, el('label', {}, 'Month', lm), el('label', {}, 'Day of month', ld)),
+        el('label', { class: 'chk' }, sundown, ' Begins at sundown the evening before'));
+      var off = el('input', { type: 'number', min: '-400', max: '400', value: '0' });
+      var offLabel = el('label', {}, 'Starts this many days from the anchor', off);
+      var offBox = el('div', {}, offLabel);
+      var len = el('input', { type: 'number', min: '1', max: '120', value: '7' });
+      var lenBox = el('label', {}, 'Lasts (days)', len);
+      var fuzzy = el('input', { type: 'checkbox', checked: true });
+      var fuzzyLbl = el('label', { class: 'chk' }, fuzzy, ' Edges vary year to year (learn from my finds)');
+      var hint = el('p', { class: 'hint' });
+      function fillLunar(list, numeric) {
+        clear(lm);
+        list.forEach(function (n, i) { lm.appendChild(el('option', { value: numeric ? String(i + 1) : n, text: n })); });
+      }
+      function syncMode() {
+        var m = mode.value;
+        fixedBox.style.display = m === 'fixed' ? '' : 'none';
+        lenBox.style.display = m === 'fixed' ? 'none' : '';
+        lunarBox.style.display = (m === 'hebrew' || m === 'islamic') ? '' : 'none';
+        offBox.style.display = (m === 'chinese' || m === 'easter') ? '' : 'none';
+        if (m === 'hebrew') fillLunar(HEB, false);
+        if (m === 'islamic') fillLunar(ISL, true);
+        offLabel.firstChild.nodeValue = m === 'easter' ? 'Starts this many days from Easter Sunday (Ash Wednesday is -46)' : 'Starts this many days from Lunar New Year (0 = New Year’s Day)';
+        hint.textContent = m === 'fixed' ? 'Repeats on these dates each year.'
+          : 'ManaCal works out the dates for every year, so the window moves on its own. Islamic dates can shift a day with moon sighting.';
+        if (m !== 'fixed') fuzzy.checked = m === 'islamic';
+      }
+      mode.addEventListener('change', syncMode);
+      syncMode();
       var msg = el('p', { class: 'msg', role: 'status' });
       var add = el('form', { onsubmit: function (e) {
         e.preventDefault();
-        api('/species', { method: 'POST', body: { name: name.value, category: cat.value, seasonStart: sm.value || null, seasonEnd: em.value || null } })
+        var m = mode.value;
+        var body = { name: name.value, category: cat.value, fuzzy: fuzzy.checked };
+        if (m === 'fixed') {
+          body.seasonStart = sm.value; body.seasonStartDay = sd.value; body.seasonEnd = em.value; body.seasonEndDay = ed.value;
+        } else {
+          body.movable = { calendar: m, lengthDays: len.value };
+          if (m === 'hebrew' || m === 'islamic') {
+            body.movable.month = lm.value; body.movable.day = ld.value; body.movable.offset = sundown.checked ? -1 : 0;
+          } else {
+            body.movable.offset = off.value;
+          }
+        }
+        api('/species', { method: 'POST', body: body })
           .then(function () { state.species = null; closeDialog(); notice('Added and watching.', 'info'); loadDashboard(); })
           .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; });
       } },
         el('div', { class: 'row2' }, el('label', {}, 'Name', name), el('label', {}, 'Category', cat)),
-        el('div', { class: 'row2' }, el('label', {}, 'Rough start month (optional)', sm), el('label', {}, 'Rough end month (optional)', em)),
+        el('label', {}, 'When does it happen?', mode),
+        fixedBox, lunarBox, offBox, lenBox, hint, fuzzyLbl,
         msg,
         el('div', { class: 'actions' }, el('button', { class: 'primary', type: 'submit', text: 'Add season' })));
 
@@ -466,7 +537,7 @@
         dlgHeader('Seasons'),
         el('p', { class: 'hint', text: 'Check everything you want on your year: games, harvests, migrations, anything with a season. You only pick once; alerts follow.' }),
         ul,
-        el('h3', { text: 'Add your own' }),
+        el('h3', { text: 'Create your own window' }),
         add,
         el('div', { class: 'actions' }, el('button', { type: 'button', text: 'Done', onclick: function () { closeDialog(); loadDashboard(); } }))));
     }).catch(function (e) { notice(e.message); });
@@ -526,6 +597,7 @@
   }
 
   // ---------- wiring ----------
+  $('yearSelect').addEventListener('change', function () { state.year = parseInt(this.value, 10); loadDashboard(); });
   $('prevYear').addEventListener('click', function () { state.year -= 1; loadDashboard(); });
   $('nextYear').addEventListener('click', function () { state.year += 1; loadDashboard(); });
   $('logBtn').addEventListener('click', function () { openLog(); });

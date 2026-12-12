@@ -555,5 +555,184 @@
         "season_end_day": 28
       }
     ]
+  },
+  {
+    "id": "hanukkah",
+    "name": "Hanukkah",
+    "category": "culture",
+    "source": "Begins at sundown before 25 Kislev; 8 nights. hebcal.com/holidays/hanukkah-2026",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "hebrew",
+          "start": {
+            "month": "Kislev",
+            "day": 25,
+            "offset": -1
+          },
+          "length_days": 9
+        }
+      }
+    ]
+  },
+  {
+    "id": "passover",
+    "name": "Passover",
+    "category": "culture",
+    "source": "Begins at sundown before 15 Nisan; 8 days outside Israel. chabad.org Passover dates",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "hebrew",
+          "start": {
+            "month": "Nisan",
+            "day": 15,
+            "offset": -1
+          },
+          "length_days": 9
+        }
+      }
+    ]
+  },
+  {
+    "id": "sukkot",
+    "name": "Sukkot",
+    "category": "culture",
+    "source": "Begins at sundown before 15 Tishri; 7 days. chabad.org Sukkot dates",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "hebrew",
+          "start": {
+            "month": "Tishri",
+            "day": 15,
+            "offset": -1
+          },
+          "length_days": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "ramadan",
+    "name": "Ramadan",
+    "category": "culture",
+    "source": "Umm al-Qura calculation; actual start follows local moon sighting, so edges can shift a day. Wego, The National, Gulf News 2027 forecasts",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "islamic",
+          "start": {
+            "month": 9,
+            "day": 1
+          },
+          "length_days": 30
+        }
+      }
+    ]
+  },
+  {
+    "id": "eid-al-fitr",
+    "name": "Eid al-Fitr",
+    "category": "culture",
+    "source": "First three days of Shawwal; follows moon sighting. The National, Gulf News",
+    "fuzzy_start": true,
+    "fuzzy_end": true,
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "islamic",
+          "start": {
+            "month": 10,
+            "day": 1
+          },
+          "length_days": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "lunar-new-year",
+    "name": "Lunar New Year festival",
+    "category": "culture",
+    "source": "15 days from the new year to the Lantern Festival. Farmers' Almanac, awarenessdays.com",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "chinese",
+          "start": {
+            "offset": 0
+          },
+          "length_days": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "lent",
+    "name": "Lent",
+    "category": "culture",
+    "source": "Ash Wednesday (46 days before Easter) through Holy Saturday. Farmers' Almanac, almanac.com",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "easter",
+          "start": {
+            "offset": -46
+          },
+          "length_days": 46
+        }
+      }
+    ]
+  },
+  {
+    "id": "holy-week",
+    "name": "Holy Week",
+    "category": "culture",
+    "source": "Palm Sunday through Easter Sunday. Farmers' Almanac Easter 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "easter",
+          "start": {
+            "offset": -7
+          },
+          "length_days": 8
+        }
+      }
+    ]
+  },
+  {
+    "id": "carnival-mardi-gras",
+    "name": "Carnival season (Mardi Gras)",
+    "category": "culture",
+    "source": "Epiphany (Jan 6) through Fat Tuesday, 47 days before Easter. Farmers' Almanac Mardi Gras 2027",
+    "recurrence": [
+      {
+        "pattern": "annual",
+        "movable": {
+          "calendar": "easter",
+          "start": {
+            "fixed": {
+              "month": "jan",
+              "day": 6
+            }
+          },
+          "end": {
+            "offset": -47
+          }
+        }
+      }
+    ]
   }
 ]

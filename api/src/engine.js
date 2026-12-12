@@ -2,6 +2,8 @@
 // Pure pattern engine. No I/O. Every function here is unit-tested in test/engine.test.js.
 // Day-of-year (doy) is 1-based. A window is { start, end } in doy; end < start means it wraps past Dec 31.
 
+const movable = require('./movable');
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 function isLeap(y) {
@@ -47,6 +49,20 @@ function todayInTz(tz) {
 // .rcal v0.2 seasonal block -> window for a given year.
 function rcalToWindow(block, year) {
   if (!block || !Array.isArray(block.recurrence)) return null;
+  const mv = block.recurrence.find((x) => x && x.pattern === 'annual' && x.movable);
+  if (mv) {
+    const res = movable.resolveMovable(mv.movable, year);
+    if (!res) return null;
+    const s = new Date(res.startMs);
+    const e = new Date(res.endMs);
+    // An end in the following year becomes a small day-of-year, i.e. the window wraps past Dec 31.
+    return {
+      start: doyOf(s.getUTCFullYear(), s.getUTCMonth() + 1, s.getUTCDate()),
+      end: doyOf(e.getUTCFullYear(), e.getUTCMonth() + 1, e.getUTCDate()),
+      fuzzyStart: block.fuzzy_start === true,
+      fuzzyEnd: block.fuzzy_end === true
+    };
+  }
   const r = block.recurrence.find((x) => x && x.pattern === 'annual' && x.season_start && x.season_end);
   if (!r) return null;
   const sm = MONTHS.indexOf(String(r.season_start).toLowerCase().slice(0, 3));

@@ -36,6 +36,7 @@ h1, h2, h3 { font-weight: normal; letter-spacing: 0.02em; margin: 0; }
 .tag { margin: 2px 0 0; font-style: italic; color: var(--ink-soft); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .yearnav { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.year-select { font: inherit; font-size: 1.25rem; font-variant-numeric: oldstyle-nums; background: transparent; color: inherit; border: 1px solid var(--rule, #c9bfa6); border-radius: 4px; padding: 2px 6px; cursor: pointer; }
 .year { font-size: 1.4rem; min-width: 3.2em; text-align: center; font-variant-numeric: oldstyle-nums; }
 
 button { font: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid var(--ink-soft); background: var(--paper); color: var(--ink); border-radius: 3px; cursor: pointer; }
@@ -237,3 +238,6 @@ button.wide { width: 100%; padding: 11px 14px; font-size: 1rem; }
 [hidden] { display: none !important; }
 
 @media (max-width:900px) { .wide-br { display: none; } }
+
+.chk { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.chk input { width: auto; }
