@@ -349,7 +349,7 @@
     "name": "NFL (kickoff to Super Bowl)",
     "category": "sports",
     "fixed": true,
-    "source": "Official league dates for the 2026-27 season; shifts a few days each year",
+    "source": "KTVU: 2026 season kicks off Sep 9; Super Bowl LXI is Feb 14, 2027",
     "recurrence": [
       {
         "pattern": "annual",
@@ -365,14 +365,14 @@
     "name": "NBA (opening night to Finals)",
     "category": "sports",
     "fixed": true,
-    "source": "Opening night Oct 20, 2026; regular season ends Apr 11, 2027; Finals in June (end date approximate)",
+    "source": "NBA.com: 2026-27 opens Oct 20; 2026 Finals ran Jun 3-13. 2027 Finals dates are not published, so the end is last year's",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "oct",
         "season_start_day": 20,
         "season_end": "jun",
-        "season_end_day": 20
+        "season_end_day": 13
       }
     ],
     "fuzzy_end": true
@@ -382,14 +382,14 @@
     "name": "NHL (opening night to Stanley Cup Final)",
     "category": "sports",
     "fixed": true,
-    "source": "Opening night Sep 29, 2026; regular season ends Apr 10, 2027; Stanley Cup Final in June (end date approximate)",
+    "source": "NHL.com: 2026-27 opens Sep 29; 2026 Stanley Cup clinched Jun 14. 2027 Final dates are not published, so the end is last year's",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "sep",
         "season_start_day": 29,
         "season_end": "jun",
-        "season_end_day": 20
+        "season_end_day": 14
       }
     ],
     "fuzzy_end": true
@@ -399,47 +399,47 @@
     "name": "MLB (Opening Day to World Series)",
     "category": "sports",
     "fixed": true,
-    "source": "2026: Opening Night Mar 25; World Series Game 7 slot Oct 31; shifts a few days each year",
+    "source": "MLB.com: 2027 Opening Night Mar 24, regular season ends Sep 26; 2026 World Series ended Oct 28. 2027 postseason dates are not published; ESPN notes a lockout is possible after the CBA expires Dec 1",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "mar",
-        "season_start_day": 25,
+        "season_start_day": 24,
         "season_end": "oct",
-        "season_end_day": 31
+        "season_end_day": 28
       }
-    ]
+    ],
+    "fuzzy_end": true
   },
   {
     "id": "mls",
     "name": "MLS (first kickoff to MLS Cup)",
     "category": "sports",
     "fixed": true,
-    "source": "2026: season opened Feb 21; MLS Cup in early December (end date approximate)",
+    "source": "MLSsoccer.com: 2026 season opened Feb 21; MLS Cup is Dec 18. The league moves to a summer-spring calendar after 2026",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "feb",
         "season_start_day": 21,
         "season_end": "dec",
-        "season_end_day": 6
+        "season_end_day": 18
       }
-    ],
-    "fuzzy_end": true
+    ]
   },
   {
     "id": "wnba",
     "name": "WNBA (tip-off to Finals)",
     "category": "sports",
     "fixed": true,
-    "source": "2026: tip-off May 8; regular season ends Sep 24; Finals in October (end date approximate)",
+    "source": "WNBA.com and NBC Sports: 2026 tip-off May 8; Finals began Oct 17 with Oct 31 the latest possible game. End shown is the latest possible date",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "may",
         "season_start_day": 8,
         "season_end": "oct",
-        "season_end_day": 20
+        "season_end_day": 31
       }
     ],
     "fuzzy_end": true
@@ -449,7 +449,7 @@
     "name": "Premier League",
     "category": "sports",
     "fixed": true,
-    "source": "Official league dates for the 2026-27 season; shifts a few days each year",
+    "source": "premierleague.com: 2026-27 runs Aug 22, 2026 to May 30, 2027",
     "recurrence": [
       {
         "pattern": "annual",
@@ -465,7 +465,7 @@
     "name": "College football (Week 0 to CFP title game)",
     "category": "sports",
     "fixed": true,
-    "source": "Official league dates for the 2026-27 season; shifts a few days each year",
+    "source": "NCAA.com: Week 0 is Aug 29, 2026; the CFP title game is Jan 25, 2027 in Las Vegas",
     "recurrence": [
       {
         "pattern": "annual",
@@ -481,41 +481,39 @@
     "name": "Men's college basketball",
     "category": "sports",
     "fixed": true,
-    "source": "Season opens early November (approximate); 2027 title game Apr 5",
+    "source": "NCAA.com: 2026-27 season opens Nov 1; title game Apr 5, 2027",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "nov",
-        "season_start_day": 2,
+        "season_start_day": 1,
         "season_end": "apr",
         "season_end_day": 5
       }
-    ],
-    "fuzzy_start": true
+    ]
   },
   {
     "id": "womens-college-basketball",
     "name": "Women's college basketball",
     "category": "sports",
     "fixed": true,
-    "source": "Season opens early November (approximate); 2027 title game Apr 4",
+    "source": "NCAA.com: 2026-27 season opens Nov 1; title game Apr 4, 2027",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "nov",
-        "season_start_day": 2,
+        "season_start_day": 1,
         "season_end": "apr",
         "season_end_day": 4
       }
-    ],
-    "fuzzy_start": true
+    ]
   },
   {
     "id": "march-madness",
     "name": "March Madness (Selection Sunday to title game)",
     "category": "sports",
     "fixed": true,
-    "source": "Official league dates for the 2026-27 season; shifts a few days each year",
+    "source": "NCAA.com: Selection Sunday Mar 14, 2027; men's title game Apr 5 (Detroit)",
     "recurrence": [
       {
         "pattern": "annual",
@@ -531,7 +529,7 @@
     "name": "Men's college hockey (opening night to Frozen Four)",
     "category": "sports",
     "fixed": true,
-    "source": "Official league dates for the 2026-27 season; shifts a few days each year",
+    "source": "NCAA.com: opening weekend Oct 2, 2026; Frozen Four Apr 8-10, 2027",
     "recurrence": [
       {
         "pattern": "annual",
@@ -547,16 +545,15 @@
     "name": "College baseball (opening weekend to College World Series)",
     "category": "sports",
     "fixed": true,
-    "source": "Opens mid-February (approximate); 2026 College World Series ended Jun 22",
+    "source": "School and SEC schedules: opening day Feb 19, 2027; College World Series Jun 18-28, 2027 in Omaha",
     "recurrence": [
       {
         "pattern": "annual",
         "season_start": "feb",
         "season_start_day": 19,
         "season_end": "jun",
-        "season_end_day": 22
+        "season_end_day": 28
       }
-    ],
-    "fuzzy_start": true
+    ]
   }
 ]
