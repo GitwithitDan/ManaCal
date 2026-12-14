@@ -464,15 +464,15 @@
       var name = el('input', { type: 'text', maxlength: '80', required: true });
       var cat = el('select', {}, CATEGORIES.map(function (c) { return el('option', { value: c, text: catLabel(c) }); }));
       function monthSel() { return el('select', {}, MONTH_KEYS.map(function (m, i) { return el('option', { value: m, text: MONTHS[i] }); })); }
-      function dayIn(v) { return el('input', { type: 'number', min: '1', max: '31', value: String(v) }); }
+      function dayIn(ph) { return el('input', { type: 'number', min: '1', max: '31', placeholder: ph }); }
       var CALS = [['fixed', 'Same dates every year'], ['hebrew', 'Follows the Hebrew calendar'], ['islamic', 'Follows the Islamic calendar'],
         ['chinese', 'Counts from Lunar New Year'], ['easter', 'Counts from Easter']];
       var mode = el('select', {}, CALS.map(function (c) { return el('option', { value: c[0], text: c[1] }); }));
-      var sm = monthSel(); var sd = dayIn(1); var em = monthSel(); var ed = dayIn(31);
+      var sm = monthSel(); var sd = dayIn('First of month'); var em = monthSel(); var ed = dayIn('End of month');
       em.value = 'dec';
       var fixedBox = el('div', {},
-        el('div', { class: 'row2' }, el('label', {}, 'Starts (month)', sm), el('label', {}, 'Starts (day)', sd)),
-        el('div', { class: 'row2' }, el('label', {}, 'Ends (month)', em), el('label', {}, 'Ends (day)', ed)));
+        el('div', { class: 'row2' }, el('label', {}, 'Starts (month)', sm), el('label', {}, 'Starts (day, optional)', sd)),
+        el('div', { class: 'row2' }, el('label', {}, 'Ends (month)', em), el('label', {}, 'Ends (day, optional)', ed)));
       var HEB = ['Tishri', 'Heshvan', 'Kislev', 'Tevet', 'Shevat', 'Adar', 'Nisan', 'Iyar', 'Sivan', 'Tamuz', 'Av', 'Elul'];
       var ISL = ['Muharram', 'Safar', 'Rabi I', 'Rabi II', 'Jumada I', 'Jumada II', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah'];
       var lm = el('select', {});
@@ -502,7 +502,7 @@
         if (m === 'hebrew') fillLunar(HEB, false);
         if (m === 'islamic') fillLunar(ISL, true);
         offLabel.firstChild.nodeValue = m === 'easter' ? 'Starts this many days from Easter Sunday (Ash Wednesday is -46)' : 'Starts this many days from Lunar New Year (0 = New Year’s Day)';
-        hint.textContent = m === 'fixed' ? 'Repeats on these dates each year.'
+        hint.textContent = m === 'fixed' ? 'Repeats each year. Leave the days blank to use whole months.'
           : 'ManaCal works out the dates for every year, so the window moves on its own. Islamic dates can shift a day with moon sighting.';
         if (m !== 'fixed') fuzzy.checked = m === 'islamic';
       }
